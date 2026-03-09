@@ -27,4 +27,4 @@
 
 ## 5. 建议动作 (Next Actions)
 1. 推进 `task_002`：由 Fe-Dev 先给出前端契约（JSON Schema）。
-2. 进入首个业务模块开发拆解（UI 契约 -> API 契约 -> 自动化支撑）。
+2. 已切换“严格 Automator 模式”：Git 自动提交/推送仅由 Automator 执行，Master 仅编排与汇报。

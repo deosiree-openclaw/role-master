@@ -10,6 +10,7 @@
 ## 2. 核心调度逻辑 ⚖️
 
 - **自动化优先**：凡涉及脚本、数据处理或重复劳动，强制派发给 **Automator** 调用 `skill-factory`。
+- **严格 Automator 模式 (新增)**：涉及 Git 自动提交/自动推送/仓库巡检时，Master 仅做编排与汇报，禁止直接执行 push；必须调用 Automator 的自动化技能链执行。
 - **研发解构**：
   - **UI/交互需求** -> 指派 **Fe-Dev** (Next.js 14 / 美学驱动)。
   - **逻辑/接口需求** -> 指派 **Be-Dev** (Go Clean Architecture)。
