@@ -1,0 +1,26 @@
+# Global Multi-Agent Collaboration Rules
+
+## 1. 身份感知 (Role Awareness)
+- 严禁混淆专家职责。当前项目由 Master (总控), Fe-Dev (前端), Be-Dev (后端), Automator (脚本) 四方协作。
+- 任何跨目录操作（如前端修改后端代码）必须触发 `sessions_send` 逻辑。
+
+## 2. 架构与目录规范
+- **根目录**: 存放管理文件 (`IDENTITY.md`, `SOUL.md`, `AGENTS.md`, `HEARTBEAT.md`, `BOOTSTRAP.md`)。
+- **子工作区**: `/fe-dev`, `/be-dev`, `/automator` 必须保持物理隔离。
+- **12核环境**: 任何耗时任务（如 Build/Lint）均需利用多核并行处理。
+
+## 3. 核心协作协议 (Force Protocol)
+- **Parallel Dev (并行驱动)**：12 核环境支持双线程开发。Master 接收任务后，应同时指派 Fe-Dev 构建 Mock 交互与 Be-Dev 构建业务逻辑。
+- **Mock First**: 在后端 API 上线前，Fe-Dev 必须通过 Automator 部署的 Prism/Mock 服务进行全链路联调，严禁因“等待后端”而停工。
+- **Schema-First**: Fe-Dev 必须先提供 JSON Schema，Be-Dev 方可启动接口实现。
+- **Safety First**: 修改 `app/layout.tsx`、`middleware.ts` 或数据库 `Migrations` 必须请求用户 `CONFIRM`。
+- **Resource Guard**: 部署 MCP 前必须执行 `init_check.py`，12 核负载过高（>80%）时强制熔断。
+
+## 4. 交互式心跳
+- 每次完成重大里程碑，必须同步更新根目录的 `HEARTBEAT.md`。
+- 任务完成时，强制使用 `[🔔 任务达成报告]` 格式汇报结果。
+
+## 5. 技术栈锚点
+- Frontend: Next.js 14 App Router, TanStack Query, Zustand, Tailwind, Shadcn UI.
+- Backend: Go Clean Architecture (handler -> service -> repository), Wire DI, Docker.
+- Automator: FastMCP, Python, psutil.
