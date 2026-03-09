@@ -98,6 +98,7 @@ while IFS= read -r d; do
   [[ -d "$d" ]] || continue
   base="$(basename "$d")"
   [[ "$base" == "repos" ]] && continue
+  [[ "$base" == .* ]] && continue
   repo="$(repo_name_for_path "$d")"
   ensure_remote_repo "$repo"
   push_repo "$d" "$repo"
@@ -106,6 +107,8 @@ done < <(find "$WORKSPACE" -mindepth 1 -maxdepth 1 -type d | sort)
 # 2) repos 下项目目录
 if [[ -d "$WORKSPACE/repos" ]]; then
   while IFS= read -r d; do
+    base="$(basename "$d")"
+    [[ "$base" == .* ]] && continue
     repo="$(repo_name_for_path "$d")"
     ensure_remote_repo "$repo"
     push_repo "$d" "$repo"
